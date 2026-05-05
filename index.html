@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aiman Abdul Razak | Software Engineer Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --card: #161616;
+            --accent: #007bff;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 10%;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Section Styling */
+        section {
+            min-height: 100vh;
+            padding: 100px 10% 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        /* Layer 1: Hero */
+        #home {
+            text-align: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background-color: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 123, 255, 0.3);
+        }
+
+        /* Layer 2: About (KNUST SHS) */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-card {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid #222;
+        }
+
+        /* Layer 3: Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-item {
+            background: var(--card);
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 10px;
+            border: 1px solid #222;
+            transition: 0.3s;
+        }
+
+        .skill-item:hover {
+            border-color: var(--accent);
+        }
+
+        .skill-item i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        /* Layer 4: Projects */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #222;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        /* Layer 5: Education */
+        .timeline {
+            border-left: 2px solid var(--accent);
+            padding-left: 2rem;
+            margin-left: 1rem;
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.7rem;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* Layer 6: Contact */
+        .contact-form {
+            max-width: 600px;
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: #222;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .hero-text h1 { font-size: 2.5rem; }
+            nav { padding: 1rem 5%; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">DEVPOLIO.</a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section id="home">
+        <div class="hero-text">
+            <h1>Hi, I'm <span> AIMAN ABDUL RAZAK </span></h1>
+            <p>Aspiring Software Engineer and Learner at KNUST SHS. Passionate about building modern applications and solving complex problems through code.</p>
+            <a href="#projects" class="cta-button">View My Work</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About <span>Me</span></h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>I am a dedicated student currently pursuing my education at <strong>Kwame Nkrumah University of Science and Technology (KNUST) SHS</strong>. Beyond my academic studies, I have immersed myself in the world of software engineering.</p>
+                <br>
+                <p>My goal is to bridge the gap between theoretical knowledge and practical software solutions that can impact the tech landscape in Ghana and beyond.</p>
+            </div>
+            <div class="about-card">
+                <h3>Focus Areas</h3>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li><i class="fas fa-check-circle" style="color:var(--accent)"></i> Web Development</li>
+                    <li><i class="fas fa-check-circle" style="color:var(--accent)"></i> Algorithmic Thinking</li>
+                    <li><i class="fas fa-check-circle" style="color:var(--accent)"></i> UI/UX Design</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" style="background: #0f0f0f;">
+        <h2 class="section-title">Technical <span>Stack</span></h2>
+        <div class="skills-grid">
+            <div class="skill-item">
+                <i class="fab fa-html5"></i>
+                <p>HTML5 / CSS3</p>
+            </div>
+            <div class="skill-item">
+                <i class="fab fa-js"></i>
+                <p>JavaScript</p>
+            </div>
+            <div class="skill-item">
+                <i class="fab fa-python"></i>
+                <p>Python</p>
+            </div>
+            <div class="skill-item">
+                <i class="fas fa-code"></i>
+                <p>Software Architecture</p>
+            </div>
+            <div class="skill-item">
+    <i class="fas fa-code"></i> <p>C# (C-Sharp)</p>
+</div>
+
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Featured <span>Projects</span></h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Number guessing game </h3>
+            <h3 id="guessTrigger" style="cursor: pointer; color: #00d4ff; text-decoration: underline;">
+    Guess The Number (Click to Play)
+</h3>
+
+<div id="guessGame" style="display: none; text-align: center; background: #1a1a1a; padding: 20px; border-radius: 10px; margin-top: 10px; color: white; font-family: sans-serif;">
+    <p>I'm thinking of a number between 1 and 100...</p>
+    <input type="number" id="userGuess" placeholder="Enter guess" style="padding: 5px; border-radius: 5px; border: none; width: 80px;">
+    <button id="guessBtn" style="padding: 5px 15px; background: #00d4ff; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Guess</button>
+    <p id="guessMessage" style="margin-top: 15px; font-weight: bold; min-height: 20px;"></p>
+    <button id="resetGuess" style="display: none; background: none; border: 1px solid #fff; color: white; cursor: pointer; padding: 3px 10px; font-size: 12px;">Play Again</button>
+</div>
+
+<script>
+    // Toggle Logic for Guessing Game
+    const gTrigger = document.getElementById('guessTrigger');
+    const gDiv = document.getElementById('guessGame');
+    
+    gTrigger.onclick = function() {
+        if (gDiv.style.display === "none") {
+            gDiv.style.display = "block";
+        } else {
+            gDiv.style.display = "none";
+        }
+    };
+
+    // --- Game Logic ---
+    let targetNumber = Math.floor(Math.random() * 100) + 1;
+    const input = document.getElementById('userGuess');
+    const btn = document.getElementById('guessBtn');
+    const msg = document.getElementById('guessMessage');
+    const resetBtn = document.getElementById('resetGuess');
+
+    btn.onclick = function() {
+        const guess = parseInt(input.value);
+        
+        if (isNaN(guess) || guess < 1 || guess > 100) {
+            msg.innerText = "Please enter a valid number (1-100).";
+            msg.style.color = "#ff4d4d";
+            return;
+        }
+
+        if (guess === targetNumber) {
+            msg.innerText = "🎉 Correct! You got it!";
+            msg.style.color = "#00ff00";
+            btn.style.display = "none";
+            resetBtn.style.display = "inline-block";
+        } else if (guess > targetNumber) {
+            msg.innerText = "Too high! Try again.";
+            msg.style.color = "#ff4d4d";
+        } else {
+            msg.innerText = "Too low! Try again.";
+            msg.style.color = "#ff4d4d";
+        }
+        input.value = "";
+        input.focus();
+    };
+
+    resetBtn.onclick = function() {
+        targetNumber = Math.floor(Math.random() * 100) + 1;
+        msg.innerText = "";
+        btn.style.display = "inline-block";
+        resetBtn.style.display = "none";
+        input.value = "";
+    };
+</script>
+        
+                    <p style="color: var(--text-dim); margin: 1rem 0;">A game designed by like a puzzle where you guess a number</p>
+                    <span style="font-size: 0.8rem; color: var(--accent);">JavaScript • Firebase</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-info">
+                    <h3>Skyfall game</h3>
+                    <h3 id="skyfallTrigger" style="cursor: pointer; color: #00ff00; text-decoration: underline;">
+    Skyfall (Click to Play)
+</h3>
+
+<div id="skyfallGame" style="display: none; text-align: center; background: #1a1a1a; padding: 20px; border-radius: 10px; margin-top: 10px;">
+    <canvas id="skyfallCanvas" width="300" height="400" style="border: 2px solid #fff; background: #000; cursor: crosshair;"></canvas>
+    <p style="color: white; margin-top: 10px;">Score: <span id="scoreBoard">0</span></p>
+</div>
+
+<script>
+    // Toggle Logic
+    const trigger = document.getElementById('skyfallTrigger');
+    const gameDiv = document.getElementById('skyfallGame');
+    
+    trigger.onclick = function() {
+        if (gameDiv.style.display === "none") {
+            gameDiv.style.display = "block";
+        } else {
+            gameDiv.style.display = "none";
+        }
+    };
+
+    // --- The Game Engine ---
+    const canvas = document.getElementById('skyfallCanvas');
+    const ctx = canvas.getContext('2d');
+    const scoreElement = document.getElementById('scoreBoard');
+
+    let score = 0;
+    let player = { x: 130, y: 370, w: 40, h: 10, color: '#00ff00' };
+    let items = [];
+
+    function createItem() {
+        items.push({ x: Math.random() * 280, y: 0, size: 15, speed: 2 + Math.random() * 3 });
+    }
+
+    function update() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = player.color;
+        ctx.fillRect(player.x, player.y, player.w, player.h);
+
+        for (let i = 0; i < items.length; i++) {
+            items[i].y += items[i].speed;
+            ctx.fillStyle = '#ff4d4d';
+            ctx.fillRect(items[i].x, items[i].y, items[i].size, items[i].size);
+
+            if (items[i].y + items[i].size > player.y && 
+                items[i].x > player.x && 
+                items[i].x < player.x + player.w) {
+                items.splice(i, 1);
+                score++;
+                scoreElement.innerText = score;
+            } else if (items[i] && items[i].y > canvas.height) {
+                items.splice(i, 1);
+            }
+        }
+        if (Math.random() < 0.02) createItem();
+        requestAnimationFrame(update);
+    }
+
+    canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        player.x = e.clientX - rect.left - player.w / 2;
+    });
+
+    update();
+</script>
+
+                    <p style="color: var(--text-dim); margin: 1rem 0;">its my first ever game created and i feel very happy even though its not the best</p>
+                    <span style="font-size: 0.8rem; color: var(--accent);">Python • Data Analysis</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" style="background: #0f0f0f;">
+        <h2 class="section-title">Academic <span>Journey</span></h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>KNUST SHS</h3>
+                <p style="color: var(--accent);">Learner / Student</p>
+                <p style="color: var(--text-dim);">Focused on Science and Information Technology. Developing foundational engineering principles.
+                    sometimes use AI but im mostly a self type developer</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Online and ICL taught Developer</h3>
+                <p style="color: var(--accent);">Software Engineering Track</p>
+                <p style="color: var(--text-dim);">Learning full-stack development through online documentation and open-source projects.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Get In <span>Touch</span></h2>
+        <div class="about-grid">
+            <div class="contact-info">
+                <p>Ready to collaborate or hire a dedicated junior engineer? Send me a message!</p>
+                <div style="margin-top: 2rem;">
+                    <p><i class="fas fa-envelope" style="color:var(--accent)"></i> Youngricch974@gmail.com</p>
+                    <p><i class="fas fa-location-dot" style="color:var(--accent)"></i> Kumasi, Ghana</p>
+                </div>
+            </div>
+            <form class="contact-form">
+                <input type="text" placeholder="Name">
+                <input type="email" placeholder="Email">
+                <textarea rows="5" placeholder="Your Message"></textarea>
+                <button type="button" class="cta-button" style="border:none; width:100%;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer style="padding: 2rem 10%; text-align: center; color: var(--text-dim); font-size: 0.8rem; border-top: 1px solid #222;">
+        &copy; 2026 Aiman Abdul Razak. Built for the Software Engineering industry.
+    </footer>
+
+</body>
+</html>
+
